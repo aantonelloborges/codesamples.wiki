@@ -1,4 +1,4 @@
-`alias: "[Area de Servico][Aquecedor] Bloqueio temperatura maxima"
+alias: "[Area de Servico][Aquecedor] Bloqueio temperatura maxima"
 description: ""
 trigger:
   - platform: time_pattern
@@ -22,4 +22,3 @@ action:
         int }}
       topic: rinnai_22193138/temperature/set
 mode: single
-`
