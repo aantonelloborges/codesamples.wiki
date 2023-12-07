@@ -1,3 +1,4 @@
+```
 title: Default
 background: var(--background-image)
 views:
@@ -335,3 +336,9 @@ views:
         init: {}
         bar:
           height: 26
+```
+![Dashboard Sala - bug](https://github.com/aantonelloborges/codesamples/assets/24994711/f323641b-94e9-4dbd-986b-cb9b89f5f444)
+
+
+https://github.com/aantonelloborges/codesamples/assets/24994711/46446541-255f-4780-af4b-84ba84d1212c
+
