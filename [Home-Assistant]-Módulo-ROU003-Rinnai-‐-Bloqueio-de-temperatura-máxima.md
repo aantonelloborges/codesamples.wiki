@@ -1,16 +1,5 @@
-![Ajuste a temperatura da água](https://github.com/aantonelloborges/codesamples/assets/24994711/bb66a3ee-ef64-4ef3-b91f-3018413d146c)
 
-![Ajuste a temperatura da água](https://github.com/aantonelloborges/codesamples/assets/24994711/f394e9f6-9e2d-438c-8dc5-b3247b43f400)
-![Ajuste a temperatura da água](https://github.com/aantonelloborges/codesamples/assets/24994711/81fe0d39-601c-4081-b170-f20c1158bd19)
-
-
-![Rinnai Scripts](https://github.com/aantonelloborges/codesamples/assets/24994711/035d3f0f-4266-44d9-9dc9-f51a5cdfff77)
-![Dashboard Rinnai](https://github.com/aantonelloborges/codesamples/assets/24994711/483e4904-b2c8-428b-b53a-3b67c17cc62c)
-
-
-
-
-`
+```
 alias: "[Area de Servico][Aquecedor] Bloqueio temperatura maxima"
 description: ""
 trigger:
@@ -35,4 +24,20 @@ action:
         int }}
       topic: rinnai_22193138/temperature/set
 mode: single
-`
+```
+
+
+Dashboard para controle
+![Dashboard Rinnai](https://github.com/aantonelloborges/codesamples/assets/24994711/483e4904-b2c8-428b-b53a-3b67c17cc62c)
+
+Scripts para ajuste da temperatura
+![Rinnai Scripts](https://github.com/aantonelloborges/codesamples/assets/24994711/035d3f0f-4266-44d9-9dc9-f51a5cdfff77)
+
+Publicação do Script do HA como cena na Alexa
+https://github.com/aantonelloborges/codesamples/assets/24994711/3cf0d336-6943-4878-8beb-95454b54a3a1
+
+Comandos de ajuste da temperatura via Alexa
+https://github.com/aantonelloborges/codesamples/assets/24994711/af3dc28d-97a6-4b9f-9e03-c7f583c1032b
+https://github.com/aantonelloborges/codesamples/assets/24994711/381a76ab-f8b5-491f-b349-71b22de518fd
+
+
