@@ -33,6 +33,18 @@ Dashboard para controle
 Scripts para ajuste da temperatura
 ![Rinnai Scripts](https://github.com/aantonelloborges/codesamples/assets/24994711/035d3f0f-4266-44d9-9dc9-f51a5cdfff77)
 
+```
+alias: Ajustar temperatura da água para 36 graus
+sequence:
+  - service: mqtt.publish
+    data:
+      qos: "0"
+      topic: rinnai_22193138/temperature/set
+      payload: "36"
+mode: single
+icon: mdi:temperature-celsius
+```
+
 Publicação do Script do HA como cena na Alexa
 https://github.com/aantonelloborges/codesamples/assets/24994711/3cf0d336-6943-4878-8beb-95454b54a3a1
 
