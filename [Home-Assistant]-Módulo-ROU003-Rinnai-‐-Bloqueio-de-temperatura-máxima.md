@@ -10,9 +10,7 @@
 
 
 
-
-
-
+`
 alias: "[Area de Servico][Aquecedor] Bloqueio temperatura maxima"
 description: ""
 trigger:
@@ -37,3 +35,4 @@ action:
         int }}
       topic: rinnai_22193138/temperature/set
 mode: single
+`
