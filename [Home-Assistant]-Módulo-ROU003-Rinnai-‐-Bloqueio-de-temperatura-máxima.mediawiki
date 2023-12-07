@@ -1,3 +1,19 @@
+
+
+https://github.com/aantonelloborges/codesamples/assets/24994711/bb66a3ee-ef64-4ef3-b91f-3018413d146c
+
+
+https://github.com/aantonelloborges/codesamples/assets/24994711/f394e9f6-9e2d-438c-8dc5-b3247b43f400
+
+![Rinnai Scripts](https://github.com/aantonelloborges/codesamples/assets/24994711/035d3f0f-4266-44d9-9dc9-f51a5cdfff77)
+![Dashboard Rinnai](https://github.com/aantonelloborges/codesamples/assets/24994711/483e4904-b2c8-428b-b53a-3b67c17cc62c)
+
+https://github.com/aantonelloborges/codesamples/assets/24994711/81fe0d39-601c-4081-b170-f20c1158bd19
+
+
+
+
+
 alias: "[Area de Servico][Aquecedor] Bloqueio temperatura maxima"
 description: ""
 trigger:
