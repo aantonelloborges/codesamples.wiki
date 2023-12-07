@@ -1,3 +1,4 @@
+```
 alias: "[Area de Servico][Aquecedor] Tempo do banho"
 description: ""
 trigger:
@@ -44,3 +45,4 @@ action:
         | int) - 3 }}
       topic: rinnai_22193138/temperature/set
 mode: single
+```
