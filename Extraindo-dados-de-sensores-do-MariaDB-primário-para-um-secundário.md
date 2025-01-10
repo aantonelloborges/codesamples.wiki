@@ -146,7 +146,7 @@ Configuração do Banco MariaDB 2 (Destino)
          ```yaml
          shell_command:
            run_energy_script: "python3 /config/scripts/energy_export.py"
-         ````
+         ```
         
          Reinicie o HA
 
