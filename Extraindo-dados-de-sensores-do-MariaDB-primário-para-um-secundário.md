@@ -137,7 +137,10 @@ Configuração do Banco MariaDB 2 (Destino)
         ```
 
    4.   Crie um agendamento de execução do script
-
+        ```Shell
+        shell_command:
+           run_energy_script: "python3 /config/scripts/energy_export.py"
+        ```
    4.1. Opção A: Agendamento do Script via Automação do HA
         
         Primeiro passo é habilitar o Shell Command no configuration.yaml
