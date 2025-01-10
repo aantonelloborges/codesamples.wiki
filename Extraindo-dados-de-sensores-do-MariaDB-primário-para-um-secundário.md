@@ -139,7 +139,7 @@ Configuração do Banco MariaDB 2 (Destino)
    4.   Crie um agendamento de execução do script
 
    4.1. Opção A: Agendamento do Script via Automação do HA
-
+        
         Primeiro passo é habilitar o Shell Command no "configuration.yaml"
 
         Adicione uma configuração para o comando que executa o script Python:
