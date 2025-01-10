@@ -70,7 +70,7 @@ DB_DEST_USER = "usuario_destino"
 DB_DEST_PASSWORD = "senha_destino"
 DB_DEST_NAME = "energia_dedicada"
         
-        # ID da entidade que será exportada (ex.: sensor.energy_usage)
+# ID da entidade que será exportada (ex.: sensor.energy_usage)
 # Ajuste o nome da entidade (ENTITY_ID) para o sensor desejado.
 
 ENTITY_ID = "sensor.energy_usage"
