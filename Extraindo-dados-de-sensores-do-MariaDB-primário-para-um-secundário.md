@@ -52,7 +52,8 @@ Configuração do Banco MariaDB 2 (Destino)
 
         O script abaixo lê os dados do primeiro banco e os insere no segundo banco, filtrando apenas os dados desejados (ex.: consumo de energia).
 
-        `import mysql.connector
+        ```Python
+         import mysql.connector
          from datetime import datetime
          
          # Configurações do MariaDB principal (fonte)
@@ -128,5 +129,5 @@ Configuração do Banco MariaDB 2 (Destino)
              if data:
                  insert_data_into_dest(data)
              else:
-                 print("Nenhum dado encontrado para exportação")`
+                 print("Nenhum dado encontrado para exportação")```
 
