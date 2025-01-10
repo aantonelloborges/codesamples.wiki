@@ -45,7 +45,7 @@ Configuração do Banco MariaDB 2 (Destino)
  
         Ex.: 
         ```Shell
-        nano /config/scripts/extracao_mariadb_sensores.py
+        nano /config/scripts/energy_export.py
         ```
 
         E adicione o script abaixo nesse arquivo
@@ -135,7 +135,35 @@ Configuração do Banco MariaDB 2 (Destino)
              else:
                  print("Nenhum dado encontrado para exportação")```
 
-   3.   Agendamento do Script para ser executado em um intevalo determinado
+   3.    Crie um agendamento de execução do script
+
+   3.1.  Opção A: Agendamento do Script via Automação do HA
+
+         Primeiro passo é habilitar o Shell Command no "configuration.yaml"
+
+         Adicione uma configuração para o comando que executa o script Python:
+
+         ```yaml
+         shell_command:
+           run_energy_script: "python3 /config/scripts/energy_export.py"
+         ````
+        
+         Reinicie o HA
+
+         Segundo passo é criar a automação no HA
+
+         ```yaml
+         alias: Agendar Exportação de Energia
+         description: Executa o script Python para exportação de dados
+         trigger:
+           - platform: time
+             at: "03:00:00"  # Executa às 03:00 AM
+         action:
+           - service: shell_command.run_energy_script
+         mode: s
+         ```
+
+   3.2   Opção B: Agendamento do Script via CRON
 
         No terminal do linux (pelo Add-On do Terminal), abra o "Cron""
 
@@ -146,5 +174,5 @@ Configuração do Banco MariaDB 2 (Destino)
         Adicione a linha para executar o script a cada 5 minutos:
 
         ```Shell
-        */5 * * * * /usr/bin/python3 /config/scripts/extracao_mariadb_sensores.py
+        */5 * * * * /usr/bin/python3 /config/scripts/energy_export.py
         ```
