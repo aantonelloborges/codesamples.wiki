@@ -50,7 +50,7 @@ Configuração do Banco MariaDB 2 (Destino)
 
         E adicione o script abaixo nesse arquivo
 
-        O script abaixo lê os dados do primeiro banco e os insere no segundo banco, filtrando apenas os dados desejados (ex.: consumo de energia).
+        O script Python abaixo lê os dados do primeiro banco e os insere no segundo banco, filtrando apenas os dados desejados (ex.: consumo de energia).
 
         ```Python
          import mysql.connector
