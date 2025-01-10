@@ -37,7 +37,7 @@ Configuração do Banco MariaDB 2 (Destino)
         No terminal, crie uma subpasta na pasta 'config'
 
         Ex.: 
-            ```shell
+            ```console
             mkdir -p /config/scripts```
 
         E crie um arquivo para armazenar o seu script
