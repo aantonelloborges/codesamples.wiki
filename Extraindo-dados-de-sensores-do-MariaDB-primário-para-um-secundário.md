@@ -138,7 +138,7 @@ Configuração do Banco MariaDB 2 (Destino)
 
    4.   Crie um agendamento de execução do script
    
-        4.1. Opção A: Agendamento do Script via Automação do HA
+        _**4.1. Opção A: Agendamento do Script via Automação do HA**_
 
         **Primeiro passo** é habilitar o Shell Command no configuration.yaml
 
@@ -153,7 +153,7 @@ Configuração do Banco MariaDB 2 (Destino)
 
         **Segundo passo** é criar a automação no HA
 
-        ```
+        ```Ruby
         alias: Agendar Exportação de Energia
         description: Executa o script Python para exportação de dados
         trigger:
@@ -164,7 +164,7 @@ Configuração do Banco MariaDB 2 (Destino)
         mode: s
         ```
 
-       4.2 Opção B: Agendamento do Script via CRON
+       _**4.2 Opção B: Agendamento do Script via CRON**_
 
        No terminal do linux (pelo Add-On do Terminal), abra o "Cron""
 
