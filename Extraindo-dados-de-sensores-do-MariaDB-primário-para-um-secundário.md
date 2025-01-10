@@ -144,16 +144,16 @@ Configuração do Banco MariaDB 2 (Destino)
 
         Adicione uma configuração para o comando que executa o script Python:
 
-        ```yaml
+        ---
         shell_command:
            run_energy_script: "python3 /config/scripts/energy_export.py"
-        ```
+        ---
         
          Reinicie o HA
 
          Segundo passo é criar a automação no HA
 
-         ```yaml
+         ```Dockerfile
          alias: Agendar Exportação de Energia
          description: Executa o script Python para exportação de dados
          trigger:
