@@ -14,9 +14,10 @@ Aqui está o guia detalhado:
 * Add-On do Terminal ou VS Code instalado
 * Conhecimentos básicos em SQL para conexão com a base de dados (conhecimentos e em Linux e Python são recomendados)
 
-Configuração do Banco MariaDB 2 (Destino)
 
 ## 1.  No MariaDB de destino, crie uma tabela para armazenar os dados:
+
+Configuração do Banco MariaDB 2 (Destino)
 
 ```SQL
 CREATE DATABASE energia_dedicada;
