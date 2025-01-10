@@ -150,7 +150,7 @@ if __name__ == "__main__":
    
 ### 4.1. Opção A: Agendamento do Script via Automação do HA
 
-**Primeiro passo** é habilitar o Shell Command no configuration.yaml
+> **Primeiro passo** é habilitar o Shell Command no configuration.yaml
 
 Adicione uma configuração para o comando que executa o script Python:
 
@@ -161,7 +161,7 @@ shell_command:
 
 Reinicie o HA
 
-**Segundo passo** é criar a automação no HA
+> **Segundo passo** é criar a automação no HA
 
 ```Ruby
 alias: Agendar Exportação de Energia
