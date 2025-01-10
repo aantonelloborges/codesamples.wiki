@@ -2,17 +2,17 @@ Exporta dados específicos do Home Assistant para um segundo banco MariaDB usand
 
 Aqui está o guia detalhado:
 
-Objetivo
-   •   Extrair dados (como consumo de energia) do banco principal (MariaDB 1) do Home Assistant
-   •   Inserir esses dados no segundo banco MariaDB (MariaDB 2)
-   •   Realizar isso periodicamente, de forma automatizada, com um script ou integração.
+**Objetivo**
+* Extrair dados (como consumo de energia) do banco principal (MariaDB 1) do Home Assistant
+* Inserir esses dados no segundo banco MariaDB (MariaDB 2)
+* Realizar isso periodicamente, de forma automatizada, com um script ou integração
 
-Pré-requisitos:
-   •   Home Assistant com Record primário configurado para MariaDB
-   •   Dados dos sensores incluídos no Record primário
-   •   Acesso de administrador no HA
-   •   Add-On do Terminal ou VS Code instalado
-   •   Conhecimentos básicos em SQL para conexão com a base de dados (conhecimentos e em Linux e Python são recomendados)
+**Pré-requisitos:**
+* Home Assistant com Record primário configurado para MariaDB
+* Dados dos sensores incluídos no Record primário
+* Acesso de administrador no HA
+* Add-On do Terminal ou VS Code instalado
+* Conhecimentos básicos em SQL para conexão com a base de dados (conhecimentos e em Linux e Python são recomendados)
 
 Configuração do Banco MariaDB 2 (Destino)
 
