@@ -7,6 +7,13 @@ Objetivo
    •   Inserir esses dados no segundo banco MariaDB (MariaDB 2)
    •   Realizar isso periodicamente, de forma automatizada, com um script ou integração.
 
+Pré-requisitos:
+   •   Home Assistant com Record primário configurado para MariaDB
+   •   Dados dos sensores incluídos no Record primário
+   •   Acesso de administrador no HA
+   •   Add-On do Terminal ou VS Code instalado
+   •   Conhecimentos básicos em SQL para conexão com a base de dados (conhecimentos e em Linux e Python são recomendados)
+
 Configuração do Banco MariaDB 2 (Destino)
 
 ## 1.  No MariaDB de destino, crie uma tabela para armazenar os dados:
