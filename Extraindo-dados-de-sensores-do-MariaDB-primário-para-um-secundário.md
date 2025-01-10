@@ -140,29 +140,29 @@ Configuração do Banco MariaDB 2 (Destino)
 
    4.1. Opção A: Agendamento do Script via Automação do HA
         
-        Primeiro passo é habilitar o Shell Command no "configuration.yaml"
+        Primeiro passo é habilitar o Shell Command no configuration.yaml
 
         Adicione uma configuração para o comando que executa o script Python:
 
-        ---
+        ```Shell
         shell_command:
            run_energy_script: "python3 /config/scripts/energy_export.py"
-        ---
+        ```
         
-         Reinicie o HA
+        Reinicie o HA
 
-         Segundo passo é criar a automação no HA
+        Segundo passo é criar a automação no HA
 
-       ```Dockerfile
-         alias: Agendar Exportação de Energia
-         description: Executa o script Python para exportação de dados
-         trigger:
-           - platform: time
-             at: "03:00:00"  # Executa às 03:00 AM
-         action:
-           - service: shell_command.run_energy_script
-         mode: s
-       ```
+        ```
+        alias: Agendar Exportação de Energia
+        description: Executa o script Python para exportação de dados
+        trigger:
+          - platform: time
+            at: "03:00:00"  # Executa às 03:00 AM
+        action:
+          - service: shell_command.run_energy_script
+        mode: s
+        ```
 
    4.2 Opção B: Agendamento do Script via CRON
 
