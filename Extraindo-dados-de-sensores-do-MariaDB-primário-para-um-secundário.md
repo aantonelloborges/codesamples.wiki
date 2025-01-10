@@ -69,8 +69,12 @@ Configuração do Banco MariaDB 2 (Destino)
          DB_DEST_NAME = "energia_dedicada"
          
          # ID da entidade que será exportada (ex.: sensor.energy_usage)
+         # Ajuste o nome da entidade (ENTITY_ID) para o sensor desejado.
+
          ENTITY_ID = "sensor.energy_usage"
          
+         ### ----------------------------------------------------------
+
          # Função para obter os dados do banco fonte
          def fetch_energy_data():
              try:
