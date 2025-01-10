@@ -131,3 +131,16 @@ Configuração do Banco MariaDB 2 (Destino)
              else:
                  print("Nenhum dado encontrado para exportação")```
 
+   3.   Agendamento do Script para ser executado em um intevalo determinado
+
+        No terminal do linux (pelo Add-On do Terminal), abra o "Cron""
+
+        ```Shell
+        crontab -e
+        ```
+
+        Adicione a linha para executar o script a cada 5 minutos:
+
+        ```Shell
+        */5 * * * * /usr/bin/python3 /config/scripts/extracao_mariadb_sensores.py
+        ```
