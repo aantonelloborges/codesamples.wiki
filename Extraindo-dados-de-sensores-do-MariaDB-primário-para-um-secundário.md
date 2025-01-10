@@ -11,7 +11,8 @@ Configuração do Banco MariaDB 2 (Destino)
 
    1.  No MariaDB de destino, crie uma tabela para armazenar os dados:
 
-       `CREATE DATABASE energia_dedicada;
+       ```SQL
+        CREATE DATABASE energia_dedicada;
 
         USE energia_dedicada;
 
@@ -20,7 +21,7 @@ Configuração do Banco MariaDB 2 (Destino)
             entity_id VARCHAR(255) NOT NULL,
             state FLOAT NOT NULL,
             last_updated DATETIME NOT NULL
-        );`
+        );```
 
    2.   Conecte-se ao MariaDB 1 (principal) para verificar a estrutura dos dados que deseja replicar. Isso pode ser feito com o comando:
 
