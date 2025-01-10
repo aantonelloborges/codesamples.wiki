@@ -138,44 +138,44 @@ if __name__ == "__main__":
         print("Nenhum dado encontrado para exportação")
 ```
 
-   4.   Crie um agendamento de execução do script
+## 4.   Crie um agendamento de execução do script
    
-        _**4.1. Opção A: Agendamento do Script via Automação do HA**_
+### 4.1. Opção A: Agendamento do Script via Automação do HA
 
-        **Primeiro passo** é habilitar o Shell Command no configuration.yaml
+**Primeiro passo** é habilitar o Shell Command no configuration.yaml
 
-        Adicione uma configuração para o comando que executa o script Python:
+Adicione uma configuração para o comando que executa o script Python:
 
-        ```Shell
-        shell_command:
-           run_energy_script: "python3 /config/scripts/energy_export.py"
-        ```
-        
-        Reinicie o HA
+```Shell
+shell_command:
+   run_energy_script: "python3 /config/scripts/energy_export.py"
+```
 
-        **Segundo passo** é criar a automação no HA
+Reinicie o HA
 
-        ```Ruby
-        alias: Agendar Exportação de Energia
-        description: Executa o script Python para exportação de dados
-        trigger:
-          - platform: time
-            at: "03:00:00"  # Executa às 03:00 AM
-        action:
-          - service: shell_command.run_energy_script
-        mode: s
-        ```
+**Segundo passo** é criar a automação no HA
 
-        _**4.2. Opção B: Agendamento do Script via CRON**_
+```Ruby
+alias: Agendar Exportação de Energia
+description: Executa o script Python para exportação de dados
+trigger:
+  - platform: time
+    at: "03:00:00"  # Executa às 03:00 AM
+action:
+  - service: shell_command.run_energy_script
+mode: s
+```
 
-        No terminal do linux (pelo Add-On do Terminal), abra o "Cron"
+### 4.2. Opção B: Agendamento do Script via CRON
 
-        ```Shell
-        crontab -e
-        ```
+No terminal do linux (pelo Add-On do Terminal), abra o "Cron"
 
-        Adicione a linha para executar o script a cada 5 minutos:
+```Shell
+crontab -e
+```
 
-        ```Shell
-        */5 * * * * /usr/bin/python3 /config/scripts/energy_export.py
-        ```
+Adicione a linha para executar o script a cada 5 minutos:
+
+```Shell
+*/5 * * * * /usr/bin/python3 /config/scripts/energy_export.py
+```
