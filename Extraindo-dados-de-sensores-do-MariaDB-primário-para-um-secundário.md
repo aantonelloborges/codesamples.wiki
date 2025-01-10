@@ -37,13 +37,13 @@ Configuração do Banco MariaDB 2 (Destino)
         No terminal, crie uma subpasta na pasta 'config'
 
         Ex.: 
-            ```console
+            ```Shell
             mkdir -p /config/scripts```
 
         E crie um arquivo para armazenar o seu script
  
         Ex.: 
-            ```shell
+            ```Shell
             cat /config/scripts/extracao_mariadb_sensores.py```
 
         E adicione o script abaixo nesse arquivo
