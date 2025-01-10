@@ -133,7 +133,8 @@ Configuração do Banco MariaDB 2 (Destino)
              if data:
                  insert_data_into_dest(data)
              else:
-                 print("Nenhum dado encontrado para exportação")```
+                 print("Nenhum dado encontrado para exportação")
+        ```
 
    3.    Crie um agendamento de execução do script
 
