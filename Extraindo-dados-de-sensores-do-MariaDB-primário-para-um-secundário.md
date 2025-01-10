@@ -25,8 +25,9 @@ Configuração do Banco MariaDB 2 (Destino)
 
    2.   Conecte-se ao MariaDB 1 (principal) para verificar a estrutura dos dados que deseja replicar. Isso pode ser feito com o comando:
 
-        `USE homeassistant; -- Ou o nome do banco principal
-        SHOW TABLES;`
+        ```SQL
+USE homeassistant; -- Ou o nome do banco principal
+        SHOW TABLES;```
 
         Normalmente, os sensores estão na tabela states ou statistics.
 
