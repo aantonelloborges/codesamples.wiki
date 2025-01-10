@@ -136,9 +136,9 @@ Configuração do Banco MariaDB 2 (Destino)
                 print("Nenhum dado encontrado para exportação")
         ```
 
-   3.   Crie um agendamento de execução do script
+   4.   Crie um agendamento de execução do script
 
-   3.1. Opção A: Agendamento do Script via Automação do HA
+   4.1. Opção A: Agendamento do Script via Automação do HA
 
         Primeiro passo é habilitar o Shell Command no "configuration.yaml"
 
@@ -164,7 +164,7 @@ Configuração do Banco MariaDB 2 (Destino)
          mode: s
          ```
 
-   3.2   Opção B: Agendamento do Script via CRON
+   4.2   Opção B: Agendamento do Script via CRON
 
         No terminal do linux (pelo Add-On do Terminal), abra o "Cron""
 
