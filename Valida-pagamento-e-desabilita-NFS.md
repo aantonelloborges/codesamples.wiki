@@ -1,4 +1,4 @@
-‘’’python
+```Python
 
 
 import boto3
@@ -106,4 +106,4 @@ def delete_nfs_folder(nfs_path):
     else:
         print(f"Pasta {full_path} não encontrada")
 
-‘’’
+```
