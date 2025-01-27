@@ -73,6 +73,7 @@ if __name__ == "__main__":
         print(f"ETA: {eta} minutos")
     else:
         print("Não foi possível calcular o ETA.")
+```
 
 ## 3. Criar o comando no Home Assistant
 
