@@ -90,25 +90,15 @@ Crie uma automação para executar o comando e verificar o ETA:
 
 ```yaml
 automation:
-  - alias: "Ativar ar-condicionado baseado no ETA do Waze"
+  - alias: "Ativar ar-condicionado com base no ETA"
     trigger:
       - platform: time_pattern
         minutes: "/5"  # Executa a cada 5 minutos
-    condition: []
     action:
-      - variables:
-          origin_lon: -23.55052 # Latitude da origem ou posição atual
-          origin_lat: -46.633308 # Longitude da origem ou posição atual
-          dest_lat: -23.567  # Latitude da casa
-          dest_lon: -46.647  # Longitude da casa
-      - service: shell_command.consultar_eta_waze
-        data:
-          origin_lon: "{{ origin_lon }}"
-          origin_lat: "{{ origin_lat }}"
-          dest_lat: "{{ dest_lat }}"
-          dest_lon: "{{ dest_lon }}"
+      - service: shell_command.calcular_eta
+    condition:
       - condition: template
-        value_template: "{{ (shell_command_output | int) < 15 }}" # Verifica se o ETA é menor que 15 minutos
+        value_template: "{{ shell_command_output | int < 15 }}"  # Verifica se ETA é menor que 15 minutos
       - service: climate.turn_on
         target:
           entity_id: climate.seu_ar_condicionado
