@@ -62,7 +62,7 @@ Adicione o seguinte comando em configuration.yaml para executar o script:
 
 ```
 shell_command:
-  consultar_eta_waze: "python3 /config/scripts/waze_eta.py {{ dest_lat }} {{ dest_lon }}"
+  consultar_eta_waze: "python3 /config/scripts/waze_eta.py {{ origin_lon }} {{ origin_lat }} {{ dest_lat }} {{ dest_lon }}"
 ```
 
 ## 3. Automação para ligar o ar-condicionado
