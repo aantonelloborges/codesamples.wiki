@@ -96,5 +96,30 @@ Importante substituir o "meu_celular" pelo id do seu dispositivo/smartphone.
 Crie uma automação para executar o comando e verificar o ETA:
 
 ```yaml
-ajustando...
+alias: "[Internal Service] Ativar ar-condicionado com Google Maps ETA"
+description: ""
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+conditions: []
+actions:
+  - action: shell_command.calcular_eta
+    metadata: {}
+    data: {}
+    response_variable: shell_command_output
+  - if:
+      - condition: template
+        value_template: "{{ shell_command_output | int < 15 }}"
+    then:
+      - action: script.ar_condicionado_ligar_todos
+        metadata: {}
+        data:
+          temperatura: 22
+          ligar_quarto_de_hospedes: false
+          ligar_escritorio: false
+          ligar_suite: false
+          ligar_sala: true
+          hvac_mode_selection: cool
+mode: single
+
 ```
