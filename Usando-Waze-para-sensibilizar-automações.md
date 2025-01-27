@@ -1,5 +1,6 @@
 
 
+```Python
 import requests
 
 def get_eta_waze(destination_lat, destination_lon, region='EU'):
@@ -34,3 +35,5 @@ if __name__ == "__main__":
     dest_lat, dest_lon = -23.567, -46.647
     eta = get_eta_waze(dest_lat, dest_lon)
     print(f"ETA para casa: {eta} minutos")
+
+```
