@@ -1,4 +1,13 @@
-## 1. Configurar o script para acessar o Waze
+## 1. Configurar a latitude de longitude da sua residencia no secrets.yaml do HA
+
+No arquivo secrets.yaml (normalmente na mesma pasta que o configuration.yaml), adicione as variáveis de latitude e longitude:
+
+```yaml
+dest_latitude: -23.567  # Latitude do destino
+dest_longitude: -46.647  # Longitude do destino
+```
+
+## 2. Configurar o script para acessar o Waze
 
 Abaixo está o exemplo de script para consultar o ETA diretamente (considerando um destino fixo).
 
@@ -6,14 +15,13 @@ Abaixo está o exemplo de script para consultar o ETA diretamente (considerando 
 ```Python
 
 import requests
+import sys
 
 def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, region='EU'):
-    url = f"https://www.waze.com/row-RoutingManager/routingRequest"
-    #url = f"https://www.waze.com/row-RoutingManager/routingRequest?from=x:4.4024643+y:51.2194475&to=x:4.3517103+y:50.8503396&at=0&returnJSON=true&returnGeometries=false&returnInstructions=false&timeout=60000&nPaths=1&clientVersion=4.0.0&options=AVOID_TRAILS:t,ALLOW_UTURNS:t"
+    url = "https://www.waze.com/row-RoutingManager/routingRequest"
     params = {
-        'from': f'x:{origin_lon} y:{origin_lat}',  # Origem: longitude primeiro, depois latitude
-        'to': f'x:{destination_lon} y:{destination_lat}',  # Destino: longitude primeiro, depois latitude
-        'at': 0,
+        'from': f'x:{origin_lon} y:{origin_lat}',  # Origem: longitude primeiro
+        'to': f'x:{destination_lon} y:{destination_lat}',  # Destino: longitude primeiro
         'region': region,
         'returnGeometries': False,
         'returnInstructions': False,
@@ -26,50 +34,60 @@ def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, regio
 
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-        'Accept': 'application/json'
+        'Accept': '*/*',
+        'Content-Type': 'application/json'
     }
 
     try:
         response = requests.get(url, params=params, headers=headers)
-        print(f"Status Code: {response.status_code}")
-        print(f"Resposta bruta: {response.text}")  # Depuração: Mostra a resposta completa
-
         if response.status_code == 200:
             data = response.json()
-            eta_seconds = data['response']['totalRouteTime']
-            eta_minutes = eta_seconds // 60
-            return eta_minutes
+            if "response" in data and "totalRouteTime" in data['response']:
+                eta_seconds = data['response']['totalRouteTime']
+                eta_minutes = eta_seconds // 60
+                return eta_minutes
+            else:
+                print("Erro: Resposta JSON não contém os dados esperados.")
+                return None
         else:
-            print(f"Erro na API Waze: {response.status_code}")
+            print(f"Erro na API Waze: Status Code {response.status_code}")
             return None
     except Exception as e:
         print(f"Erro ao conectar ao Waze API: {e}")
         return None
 
 
-# Teste
 if __name__ == "__main__":
-    # Coordenadas da origem (exemplo) e destino (sua casa)
-    origin_lat, origin_lon = -23.55052, -46.633308  # Exemplo: localização atual
-    dest_lat, dest_lon = -23.567, -46.647          # Exemplo: casa
-    eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
-    print(f"ETA para casa: {eta} minutos")
-```
+    # Pega os argumentos da linha de comando
+    if len(sys.argv) != 5:
+        print("Uso: python3 waze_eta.py <origin_lat> <origin_lon> <dest_lat> <dest_lon>")
+        sys.exit(1)
 
-## 2. Criar o comando no Home Assistant
+    origin_lat = float(sys.argv[1])
+    origin_lon = float(sys.argv[2])
+    dest_lat = float(sys.argv[3])
+    dest_lon = float(sys.argv[4])
+
+    eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
+    if eta is not None:
+        print(f"ETA: {eta} minutos")
+    else:
+        print("Não foi possível calcular o ETA.")
+
+## 3. Criar o comando no Home Assistant
 
 Adicione o seguinte comando em configuration.yaml para executar o script:
 
-```
+```yaml
 shell_command:
-  consultar_eta_waze: "python3 /config/scripts/waze_eta.py {{ origin_lon }} {{ origin_lat }} {{ dest_lat }} {{ dest_lon }}"
+  calcular_eta: "python3 /config/scripts/waze_eta.py {{ states('device_tracker.meu_celular_lat') }} {{ states('device_tracker.meu_celular_lon') }} {{ secret dest_latitude }} {{ secret dest_longitude }}"
 ```
 
-## 3. Automação para ligar o ar-condicionado
+## 4. Automação para ligar o ar-condicionado
 
 Crie uma automação para executar o comando e verificar o ETA:
 
-```
+```yaml
 automation:
   - alias: "Ativar ar-condicionado baseado no ETA do Waze"
     trigger:
