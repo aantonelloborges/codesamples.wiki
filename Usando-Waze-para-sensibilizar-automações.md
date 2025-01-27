@@ -78,10 +78,14 @@ automation:
     condition: []
     action:
       - variables:
+          origin_lon: -23.55052 # Latitude da origem ou posição atual
+          origin_lat: -46.633308 # Longitude da origem ou posição atual
           dest_lat: -23.567  # Latitude da casa
           dest_lon: -46.647  # Longitude da casa
       - service: shell_command.consultar_eta_waze
         data:
+          origin_lon: "{{ origin_lon }}"
+          origin_lat: "{{ origin_lat }}"
           dest_lat: "{{ dest_lat }}"
           dest_lon: "{{ dest_lon }}"
       - condition: template
