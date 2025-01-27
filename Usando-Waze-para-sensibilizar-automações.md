@@ -91,17 +91,5 @@ Importante substituir o "seu_device" pelo id do seu dispositivo/smartphone.
 Crie uma automação para executar o comando e verificar o ETA:
 
 ```yaml
-automation:
-  - alias: "Ativar ar-condicionado com base no ETA"
-    trigger:
-      - platform: time_pattern
-        minutes: "/5"  # Executa a cada 5 minutos
-    action:
-      - service: shell_command.calcular_eta
-    condition:
-      - condition: template
-        value_template: "{{ shell_command_output | int < 15 }}"  # Verifica se ETA é menor que 15 minutos
-      - service: climate.turn_on
-        target:
-          entity_id: climate.seu_ar_condicionado
+ajustando...
 ```
