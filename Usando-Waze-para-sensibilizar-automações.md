@@ -3,8 +3,8 @@
 No arquivo secrets.yaml (normalmente na mesma pasta que o configuration.yaml), adicione as variáveis de latitude e longitude:
 
 ```yaml
-dest_latitude: -23.567  # Latitude do destino
-dest_longitude: -46.647  # Longitude do destino
+casa_longitude: -23.567  # Latitude do destino
+casa_longitude: -46.647  # Longitude do destino
 ```
 
 ## 2. Configurar o script para acessar o Waze
