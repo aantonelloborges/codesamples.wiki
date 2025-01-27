@@ -4,14 +4,14 @@ Abaixo está o exemplo de script para consultar o ETA diretamente (considerando 
 
 
 ```Python
+
 import requests
 
-def get_eta_waze(destination_lat, destination_lon, region='EU'):
-    # URL para consultar o ETA
+def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, region='EU'):
     url = f"https://www.waze.com/row-RoutingManager/routingRequest"
     params = {
-        'from': 'user',  # Isso faz com que o Waze use a localização do usuário autenticado
-        'to': f'{destination_lat},{destination_lon}',
+        'from': f'{origin_lat},{origin_lon}',  # Origem explícita
+        'to': f'{destination_lat},{destination_lon}',  # Destino
         'region': region,
         'returnGeometries': False,
         'returnInstructions': False,
@@ -22,21 +22,22 @@ def get_eta_waze(destination_lat, destination_lon, region='EU'):
         response = requests.get(url, params=params)
         if response.status_code == 200:
             data = response.json()
-            # Extrair o ETA em minutos
             eta_seconds = data['response']['totalRouteTime']
             eta_minutes = eta_seconds // 60
             return eta_minutes
         else:
+            print(f"Erro na API Waze: {response.status_code}")
             return None
     except Exception as e:
-        print(f"Erro ao consultar o Waze API: {e}")
+        print(f"Erro ao conectar ao Waze API: {e}")
         return None
 
 # Teste
 if __name__ == "__main__":
-    # Coordenadas fixas do destino (sua casa)
-    dest_lat, dest_lon = -23.567, -46.647
-    eta = get_eta_waze(dest_lat, dest_lon)
+    # Coordenadas da origem (exemplo) e destino (sua casa)
+    origin_lat, origin_lon = -23.55052, -46.633308  # Exemplo: localização atual
+    dest_lat, dest_lon = -23.567, -46.647          # Exemplo: casa
+    eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
     print(f"ETA para casa: {eta} minutos")
 ```
 
