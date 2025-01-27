@@ -9,17 +9,31 @@ import requests
 
 def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, region='EU'):
     url = f"https://www.waze.com/row-RoutingManager/routingRequest"
+    #url = f"https://www.waze.com/row-RoutingManager/routingRequest?from=x:4.4024643+y:51.2194475&to=x:4.3517103+y:50.8503396&at=0&returnJSON=true&returnGeometries=false&returnInstructions=false&timeout=60000&nPaths=1&clientVersion=4.0.0&options=AVOID_TRAILS:t,ALLOW_UTURNS:t"
     params = {
-        'from': f'{origin_lat},{origin_lon}',  # Origem explícita
-        'to': f'{destination_lat},{destination_lon}',  # Destino
+        'from': f'x:{origin_lon} y:{origin_lat}',  # Origem: longitude primeiro, depois latitude
+        'to': f'x:{destination_lon} y:{destination_lat}',  # Destino: longitude primeiro, depois latitude
+        'at': 0,
         'region': region,
         'returnGeometries': False,
         'returnInstructions': False,
-        'timeout': 60000
+        'timeout': 60000,
+        'returnJSON': True,
+        'nPaths': 1,
+        'clientVersion': '4.0.0',
+        'options': 'AVOID_TRAILS:t,ALLOW_UTURNS:t'
+    }
+
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+        'Accept': 'application/json'
     }
 
     try:
-        response = requests.get(url, params=params)
+        response = requests.get(url, params=params, headers=headers)
+        print(f"Status Code: {response.status_code}")
+        print(f"Resposta bruta: {response.text}")  # Depuração: Mostra a resposta completa
+
         if response.status_code == 200:
             data = response.json()
             eta_seconds = data['response']['totalRouteTime']
@@ -31,6 +45,7 @@ def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, regio
     except Exception as e:
         print(f"Erro ao conectar ao Waze API: {e}")
         return None
+
 
 # Teste
 if __name__ == "__main__":
