@@ -70,9 +70,11 @@ if __name__ == "__main__":
 
     eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
     if eta is not None:
-        print(f"ETA: {eta} minutos")
+        #print(f"ETA: {eta} minutos")
+        return eta
     else:
-        print("Não foi possível calcular o ETA.")
+        #print("Não foi possível calcular o ETA.")
+        return 0
 ```
 
 ## 3. Criar o comando no Home Assistant
