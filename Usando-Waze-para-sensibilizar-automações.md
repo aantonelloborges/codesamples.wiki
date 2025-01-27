@@ -81,8 +81,10 @@ Adicione o seguinte comando em configuration.yaml para executar o script:
 
 ```yaml
 shell_command:
-  calcular_eta: "python3 /config/scripts/waze_eta.py {{ states('device_tracker.meu_celular_lat') }} {{ states('device_tracker.meu_celular_lon') }} {{ secret dest_latitude }} {{ secret dest_longitude }}"
+  calcular_eta: "python3 /config/scripts/waze_eta.py {{ state_attr('device_tracker.seu_device', 'latitude') }} {{ state_attr('device_tracker.seu_device', 'longitude') }} {{ secret casa_latitude }} {{ secret casa_longitude }}"
 ```
+
+Importante substituir o "seu_device" pelo id do seu dispositivo/smartphone.
 
 ## 4. Automação para ligar o ar-condicionado
 
