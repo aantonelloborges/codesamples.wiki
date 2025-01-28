@@ -114,12 +114,21 @@ fields:
     name: Longitude Atual
     description: Longitude do Dispositivo
     required: true
+  ETA:
+    selector:
+      number:
+        min: 1
+        max: 100
+    name: ETA
+    description: Tempo em mínutos para a chegada ao destino
+    default: 15
+    required: true
 sequence:
   - data:
       message: >
         Origin: {{ current_latitude }}, {{ current_longitude }} Destination: {{
         states('input_text.casa_latitude') }}, {{
-        states('input_text.casa_longitude') }}
+        states('input_text.casa_longitude') }} ETA: {{ ETA }}
       level: info
     action: system_log.write
   - action: shell_command.consultar_eta
@@ -136,7 +145,7 @@ sequence:
     action: system_log.write
   - if:
       - condition: template
-        value_template: "{{ 0 <= (shell_command_output['stdout'] | int) < 15 }}"
+        value_template: "{{ 0 < (shell_command_output['stdout'] | int) < (ETA | int) }}"
     then:
       - data:
           temperatura: 22
@@ -146,6 +155,7 @@ sequence:
           ligar_sala: true
           hvac_mode_selection: cool
         action: script.ar_condicionado_ligar_todos
+
 ```
 
 ## 5. Automação para aplicar os triggers e condições de execução do script
@@ -161,18 +171,29 @@ triggers:
     enabled: true
 conditions:
   - condition: state
-    entity_id: person.<seu_usuário_associado_ao_dispositivo>
+    entity_id: person.angelo_borges
     state: not_home
+    enabled: true
 actions:
   - action: script.internal_services_script_ativar_ar_condicionado_com_waze_eta
     metadata: {}
     data:
       current_latitude: >-
-        {{ state_attr('device_tracker.<seu_device>', 'latitude')
+        {{ state_attr('device_tracker.iphone_de_angelo_corporativo', 'latitude')
         }}
       current_longitude: >-
-        {{ state_attr('device_tracker.<seu_device>', 'longitude') }}
+        {{ state_attr('device_tracker.iphone_de_angelo_corporativo',
+        'longitude') }}
+      ETA: 15
+  - action: script.internal_services_script_ativar_ar_condicionado_com_waze_eta
+    metadata: {}
+    data:
+      current_latitude: "-23.69"
+      current_longitude: "-46.4222"
+      ETA: 24
+    enabled: false
 mode: single
+
 ```
 
 Não esqueça de alterar as entidades:
