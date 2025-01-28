@@ -14,6 +14,7 @@ Abaixo está o exemplo de script para consultar o ETA diretamente (considerando 
 
 ```Python
 
+
 import requests
 import sys
 
@@ -61,6 +62,7 @@ if __name__ == "__main__":
     # Pega os argumentos da linha de comando
     if len(sys.argv) != 5:
         print("Uso: python3 waze_eta.py <origin_lat> <origin_lon> <dest_lat> <dest_lon>")
+        print(sys.argv)
         sys.exit(1)
 
     origin_lat = float(sys.argv[1])
@@ -68,13 +70,17 @@ if __name__ == "__main__":
     dest_lat = float(sys.argv[3])
     dest_lon = float(sys.argv[4])
 
+
+    # Calcula o ETA
     eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
+
+    # Envia o resultado para o shell_command
     if eta is not None:
-        #print(f"ETA: {eta} minutos")
-        return eta
+        print(eta)  # Este é o valor que o Home Assistant captura
+        sys.exit(0)  # Indica sucesso
     else:
-        #print("Não foi possível calcular o ETA.")
-        return 0
+        sys.exit(1)  # Indica erro
+
 ```
 
 ## 3. Criar o comando no Home Assistant
@@ -83,12 +89,7 @@ Adicione o seguinte comando em configuration.yaml para executar o script:
 
 ```yaml
 shell_command:
-  calcular_eta: >
-    python3 /config/scripts/waze_eta.py
-    {{ state_attr('device_tracker.meu_celular', 'latitude') }}
-    {{ state_attr('device_tracker.meu_celular', 'longitude') }}
-    !secret casa_latitude
-    !secret casa_longitude
+  consultar_eta: "python3 /config/scripts/waze_eta.py {{ current_lat }} {{ current_lon }} {{ dest_lat }} {{ dest_lon }}"
 ```
 
 Importante substituir o "meu_celular" pelo id do seu dispositivo/smartphone.
@@ -98,6 +99,11 @@ Importante substituir o "meu_celular" pelo id do seu dispositivo/smartphone.
 Crie uma automação para executar o comando e verificar o ETA:
 
 ```yaml
+
+EM AJUSTES - GERANDO ERRO
+
+
+
 alias: "[Internal Service] Ativar ar-condicionado com Google Maps ETA"
 description: ""
 triggers:
