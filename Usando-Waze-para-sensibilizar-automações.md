@@ -168,10 +168,13 @@ actions:
     metadata: {}
     data:
       current_latitude: >-
-        {{ state_attr('device_tracker.iphone_de_angelo_corporativo', 'latitude')
+        {{ state_attr('device_tracker.<seu_device>', 'latitude')
         }}
       current_longitude: >-
-        {{ state_attr('device_tracker.iphone_de_angelo_corporativo',
-        'longitude') }}
+        {{ state_attr('device_tracker.<seu_device>', 'longitude') }}
 mode: single
 ```
+
+Não esqueça de alterar as entidades:
+- person.<seu_usuário_associado_ao_dispositivo>
+- device_tracker.<seu_device>
