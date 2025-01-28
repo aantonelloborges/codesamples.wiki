@@ -94,45 +94,87 @@ shell_command:
 
 Importante substituir o "meu_celular" pelo id do seu dispositivo/smartphone.
 
-## 4. Automação para ligar o ar-condicionado
 
-Crie uma automação para executar o comando e verificar o ETA:
+## 4. Criação de um script para executar as ações (scripts lidam melhor com variáveis)
 
 ```yaml
-
-EM AJUSTES - GERANDO ERRO
-
-
-
-alias: "[Internal Service] Ativar ar-condicionado com Google Maps ETA"
+alias: "[Internal Services][Script] Ativar ar-condicionado com Waze ETA"
 description: ""
-triggers:
-  - trigger: time_pattern
-    minutes: /5
-    enabled: false
-  - trigger: event
-    event_type: ETA
-    event_data: {}
-conditions: []
-actions:
-  - action: shell_command.calcular_eta
-    metadata: {}
-    data: {}
+fields:
+  current_latitude:
+    selector:
+      number:
+        min: -90
+        max: 90
+    name: Latitude Atual
+    description: Latitude do Dispositivo
+    required: true
+  current_longitude:
+    selector:
+      number:
+        min: -180
+        max: 180
+    name: Longitude Atual
+    description: Longitude do Dispositivo
+    required: true
+sequence:
+  - data:
+      message: >
+        Origin: {{ current_latitude }}, {{ current_longitude }} Destination: {{
+        states('input_text.casa_latitude') }}, {{
+        states('input_text.casa_longitude') }}
+      level: info
+    action: system_log.write
+  - action: shell_command.consultar_eta
+    data:
+      current_lat: "{{ current_latitude }}"
+      current_lon: "{{ current_longitude }}"
+      dest_lat: "{{ states('input_text.casa_latitude') }}"
+      dest_lon: "{{ states('input_text.casa_longitude') }}"
     response_variable: shell_command_output
+  - data:
+      message: |
+        shell_command_output: {{ shell_command_output }}
+      level: info
+    action: system_log.write
   - if:
       - condition: template
-        value_template: "{{ shell_command_output | int < 15 }}"
+        value_template: "{{ 0 <= (shell_command_output['stdout'] | int) < 15 }}"
     then:
-      - action: script.ar_condicionado_ligar_todos
-        metadata: {}
-        data:
+      - data:
           temperatura: 22
           ligar_quarto_de_hospedes: false
           ligar_escritorio: false
           ligar_suite: false
           ligar_sala: true
           hvac_mode_selection: cool
+        action: script.ar_condicionado_ligar_todos
+```
+
+## 5. Automação para ligar aplicar os triggers e condições
+
+Crie uma automação para executar o script de ETA
+
+```yaml
+alias: "[Internal Service][Automation] Triggers e condições do Waze ETA"
+description: ""
+triggers:
+  - trigger: time_pattern
+    minutes: /5
+    enabled: true
+conditions:
+  - condition: state
+    entity_id: person.<seu_usuário_associado_ao_dispositivo>
+    state: not_home
+actions:
+  - action: script.internal_services_script_ativar_ar_condicionado_com_waze_eta
+    metadata: {}
+    data:
+      current_latitude: >-
+        {{ state_attr('device_tracker.iphone_de_angelo_corporativo', 'latitude')
+        }}
+      current_longitude: >-
+        {{ state_attr('device_tracker.iphone_de_angelo_corporativo',
+        'longitude') }}
 mode: single
-
-
 ```
