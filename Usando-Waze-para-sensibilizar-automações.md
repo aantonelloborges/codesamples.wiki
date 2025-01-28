@@ -148,7 +148,7 @@ sequence:
         action: script.ar_condicionado_ligar_todos
 ```
 
-## 5. Automação para ligar aplicar os triggers e condições
+## 5. Automação para aplicar os triggers e condições de execução do script
 
 Crie uma automação para executar o script de ETA
 
