@@ -9,7 +9,9 @@ casa_longitude: -46.647  # Longitude do destino
 
 ## 2. Configurar o script para acessar o Waze
 
-Abaixo está o exemplo de script para consultar o ETA diretamente (considerando um destino fixo).
+No VSCode da sua instalação, crie um sub-diretório chamado "/scripts" abaixo do diretório "/config" e crie o arquivo (waze_eta.py) do script nessa pasta.
+
+Abaixo está o código do script que irá consultar o ETA diretamente do Waze (considerando um destino fixo).
 
 
 ```Python
@@ -21,8 +23,8 @@ import sys
 def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, region='EU'):
     url = "https://www.waze.com/row-RoutingManager/routingRequest"
     params = {
-        'from': f'x:{origin_lon} y:{origin_lat}',  # Origem: longitude primeiro
-        'to': f'x:{destination_lon} y:{destination_lat}',  # Destino: longitude primeiro
+        'from': f'x:{origin_lon} y:{origin_lat}',
+        'to': f'x:{destination_lon} y:{destination_lat}',
         'region': region,
         'returnGeometries': False,
         'returnInstructions': False,
@@ -48,18 +50,18 @@ def get_eta_waze(origin_lat, origin_lon, destination_lat, destination_lon, regio
                 eta_minutes = eta_seconds // 60
                 return eta_minutes
             else:
-                print("Erro: Resposta JSON não contém os dados esperados.")
+                print("Erro: JSON repsonse structure problem")
                 return None
         else:
             print(f"Erro na API Waze: Status Code {response.status_code}")
             return None
     except Exception as e:
-        print(f"Erro ao conectar ao Waze API: {e}")
+        print(f"Waze API connection error: {e}")
         return None
 
 
 if __name__ == "__main__":
-    # Pega os argumentos da linha de comando
+    # Get command line arguments
     if len(sys.argv) != 5:
         print("Uso: python3 waze_eta.py <origin_lat> <origin_lon> <dest_lat> <dest_lon>")
         print(sys.argv)
@@ -71,15 +73,15 @@ if __name__ == "__main__":
     dest_lon = float(sys.argv[4])
 
 
-    # Calcula o ETA
+    # ETA Calc
     eta = get_eta_waze(origin_lat, origin_lon, dest_lat, dest_lon)
 
-    # Envia o resultado para o shell_command
+    # Return resulta to shell_command
     if eta is not None:
-        print(eta)  # Este é o valor que o Home Assistant captura
-        sys.exit(0)  # Indica sucesso
+        print(eta)  #Return ETA
+        sys.exit(0)  # Success code
     else:
-        sys.exit(1)  # Indica erro
+        sys.exit(1)  # Error code
 
 ```
 
