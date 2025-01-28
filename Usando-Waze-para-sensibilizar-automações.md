@@ -92,9 +92,6 @@ shell_command:
   consultar_eta: "python3 /config/scripts/waze_eta.py {{ current_lat }} {{ current_lon }} {{ dest_lat }} {{ dest_lon }} EU"
 ```
 
-Importante substituir o "meu_celular" pelo id do seu dispositivo/smartphone.
-
-
 ## 4. Criação de um script para executar as ações (scripts lidam melhor com variáveis)
 
 ```yaml
