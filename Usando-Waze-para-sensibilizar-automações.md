@@ -109,6 +109,10 @@ description: ""
 triggers:
   - trigger: time_pattern
     minutes: /5
+    enabled: false
+  - trigger: event
+    event_type: ETA
+    event_data: {}
 conditions: []
 actions:
   - action: shell_command.calcular_eta
@@ -129,5 +133,6 @@ actions:
           ligar_sala: true
           hvac_mode_selection: cool
 mode: single
+
 
 ```
