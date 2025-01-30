@@ -62,7 +62,7 @@ cp /config/home-assistant_v2.db /config/home-assistant_v2_backup.db
 ```
 
 
-# 4. É possível remover via Ferramenta do Desenvolvedor... porém...
+# 4. É possível remover via Ferramenta do Desenvolvedor, porém...
 
 	1.	Vá para Configurações → Configuração do dispositivo e serviços → Estatísticas (ou diretamente em Desenvolvedor → Estatísticas)
 	2.	Localize o sensor de energia específico na lista
