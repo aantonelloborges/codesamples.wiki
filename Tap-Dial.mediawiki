@@ -1,92 +1,52 @@
+```yaml
 alias: "[Sala] Tap Dial Button Actions"
 description: ""
-trigger:
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_1_press_release
+triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_1_press_release
     id: MESA
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_1_hold
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_1_hold
     id: MESA_HOLD
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_2_press_release
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_2_press_release
     id: AR
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_2_hold
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_2_hold
     id: AR_HOLD
-    enabled: true
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_3_press_release
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_3_press_release
     id: TV
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_3_hold
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_3_hold
     id: TV_HOLD
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_4_press_release
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_4_press_release
     id: SPOTS
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: button_4_hold
+  - trigger: mqtt
+    topic: zigbee2mqtt/[Sala] Botão Hue/action
+    payload: button_4_hold
     id: SPOTS_HOLD
-    for:
-      hours: 0
-      minutes: 0
-      seconds: 0
-  - platform: state
-    entity_id:
+  - entity_id:
       - sensor.sala_botao_hue_action_direction
     to: right
     id: increase_step
     enabled: true
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: dial_rotate_right_fast
-    id: increase_step_fast
-    enabled: false
-  - platform: state
-    entity_id:
+    trigger: state
+  - entity_id:
       - sensor.sala_botao_hue_action_direction
     to: left
     id: decrease_step
-  - platform: state
-    entity_id:
-      - sensor.sala_botao_hue_action
-    to: dial_rotate_left_fast
-    id: decrease_step_fast
-    enabled: false
-condition: []
-action:
+    trigger: state
+conditions: []
+actions:
   - if:
       - condition: state
         entity_id: timer.controle_da_casa_dashboard_aberto_na_sala
@@ -165,6 +125,8 @@ action:
                 data:
                   hvac_mode: heat_cool
                 action: climate.set_hvac_mode
+              - if: []
+                then: []
       - conditions:
           - condition: trigger
             id:
@@ -488,3 +450,4 @@ action:
                     action: webostv.button
 mode: parallel
 max: 20
+```
