@@ -54,25 +54,23 @@ DELETE FROM statistics_short_term WHERE state = 0 AND metadata_id = (SELECT id F
 ha core restart
 ```
 
-
 Não esqueça de realizar um backup do seu ambiente antes!
 
 ```sh
 cp /config/home-assistant_v2.db /config/home-assistant_v2_backup.db
 ```
 
-
 # 4. É possível remover via Ferramenta do Desenvolvedor, porém...
 
-	1.	Vá para Configurações → Configuração do dispositivo e serviços → Estatísticas (ou diretamente em Desenvolvedor → Estatísticas)
-	2.	Localize o sensor de energia específico na lista
-	3.	Selecione Ajustar estatísticas
-	4.	Se houver um valor incorreto (como 0), você pode:
-	5.	Alterar manualmente o valor para o correto
-	6.	Excluir a entrada errada
+1. Vá para Configurações → Configuração do dispositivo e serviços → Estatísticas (ou diretamente em Desenvolvedor → Estatísticas)
+2. Localize o sensor de energia específico na lista
+3. Selecione Ajustar estatísticas
+4. Se houver um valor incorreto (como 0), você pode:
+5. Alterar manualmente o valor para o correto
+6. Excluir a entrada errada
 
-        Limitações
-	* A interface gráfica permite ajustar ou excluir apenas alguns registros, mas não remove entradas antigas já armazenadas no banco de dados.
-	* Se os registros de energia zerados persistirem, pode ser necessário apagar os dados via SQLite (como mencionado anteriormente).
+> Limitações
+* A interface gráfica permite ajustar ou excluir apenas alguns registros, mas não remove entradas antigas já armazenadas no banco de dados.
+* Se os registros de energia zerados persistirem, pode ser necessário apagar os dados via SQLite (como mencionado anteriormente).
 
-        Se precisar de um método 100% garantido para remover os dados, a edição direta do banco de dados ainda é a melhor alternativa.
+Se precisar de um método 100% garantido para remover os dados, a edição direta do banco de dados ainda é a melhor alternativa.
