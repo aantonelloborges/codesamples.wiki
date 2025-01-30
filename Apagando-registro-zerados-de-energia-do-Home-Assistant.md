@@ -57,3 +57,6 @@ ha core restart
 
 Não esqueça de realizar um backup do seu ambiente antes!
 
+```sh
+cp /config/home-assistant_v2.db /config/home-assistant_v2_backup.db
+```
