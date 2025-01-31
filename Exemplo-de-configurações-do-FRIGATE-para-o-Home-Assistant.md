@@ -6,7 +6,7 @@ mqtt:
   port: 1883
   topic_prefix: frigate
   client_id: frigate
-  user: homeassistant
+  user: <HOME ASSISTANT MQTT USER>
   password: <HOME ASSISTANT MQTT PASSWORD>
   stats_interval: 60
 
