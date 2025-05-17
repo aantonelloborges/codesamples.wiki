@@ -337,3 +337,84 @@ description: ""
   </body>
 </html>
 ```
+<img width="676" alt="image" src="https://github.com/user-attachments/assets/e7911a19-ee91-4e6a-a482-8616da467454" />
+
+# 5. Resultado
+
+**Sempre que o evento "alarm_video_telegram_callback" for invocado o HA irá gravar um vídeo de 30 segundos e pequenos vídeos de 10 segundos e envia-los para o Telegram, bem como exibirá o video de 30 segundos na TV**
+
+**Recomendo que esse evento seja disparado antes de qualquer notificação sonora como no exemplo abaixo**
+
+```yaml
+actions:
+  - event: alarm_video_telegram_callback
+    event_data: {}
+  - data:
+      volume_level: 0.4
+    target:
+      entity_id:
+        - media_player.echo_X
+        - media_player.echo_Y
+        - media_player.echo_Z
+    action: media_player.volume_set
+  - if:
+      - condition: state
+        entity_id: alarm_control_panel.home_alarm
+        state: armed_away
+    then:
+      - repeat:
+          sequence:
+            - parallel:
+                - action: script.disparar_a_sirene
+                  metadata: {}
+                  data:
+                    duracao: 3
+                - data:
+                    media_content_id: amzn_sfx_scifi_alarm_04
+                    media_content_type: sound
+                  target:
+                    entity_id:
+                      - media_player.echo_X
+                      - media_player.echo_Y
+                      - media_player.echo_Z
+                  action: media_player.play_media
+                  enabled: true
+            - delay:
+                hours: 0
+                minutes: 0
+                seconds: 10
+                milliseconds: 0
+              enabled: true
+          while:
+            - condition: not
+              conditions:
+                - condition: state
+                  entity_id: alarm_control_panel.home_alarm
+                  state: disarmed
+    else:
+      - repeat:
+          sequence:
+            - data:
+                media_content_id: amzn_sfx_scifi_alarm_04
+                media_content_type: sound
+              target:
+                entity_id:
+                  - media_player.echo_X
+                  - media_player.echo_Y
+                  - media_player.echo_Z
+              action: media_player.play_media
+            - delay:
+                hours: 0
+                minutes: 0
+                seconds: 10
+                milliseconds: 0
+              enabled: true
+          while:
+            - condition: not
+              conditions:
+                - condition: state
+                  entity_id: alarm_control_panel.home_alarm
+                  state: disarmed
+```
+
+
