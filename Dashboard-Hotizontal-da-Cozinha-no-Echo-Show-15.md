@@ -1,4 +1,4 @@
-title: Casa
+```title: Casa
 views:
   - path: default_view
     title: Home
@@ -551,3 +551,4 @@ views:
       - user: ad57fc327a374d998894625451489e73
       - user: cc4a6567258f4d739e5aac7473de55e8
     icon: mdi:fridge
+```
